@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Development Portfolio | CET138</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            color: #f0f0f0;
+            background-color: #0a192f;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Background Animation */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(45deg, #0a192f, #112240, #152347);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 25, 47, 0.85);
+            z-index: -1;
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #64ffda, #4fc3f7);
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+        
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #64ffda;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: #ccd6f6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #64ffda;
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ccd6f6;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 1rem;
+            color: #64ffda;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: #ccd6f6;
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: #8892b0;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            background: transparent;
+            color: #64ffda;
+            border: 1px solid #64ffda;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .cta-button i {
+            margin-right: 0.5rem;
+        }
+        
+        /* Example Container */
+        .example-container {
+            background: rgba(17, 34, 64, 0.5);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .lead {
+            font-size: 1.2rem;
+            color: #8892b0;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        /* Full Stack Content */
+        .fullstack-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .tech-stack {
+            background: rgba(23, 42, 69, 0.7);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-top: 3px solid #64ffda;
+        }
+        
+        .tech-stack h4 {
+            color: #ccd6f6;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tech-stack h4 i {
+            margin-right: 0.5rem;
+            color: #64ffda;
+        }
+        
+        .tech-stack ul {
+            list-style: none;
+        }
+        
+        .tech-stack li {
+            color: #8892b0;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(136, 146, 176, 0.2);
+        }
+        
+        .tech-stack li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background: rgba(23, 42, 69, 0.7);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 3px solid #64ffda;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            color: #64ffda;
+            margin-bottom: 1rem;
+        }
+        
+        .card h3 {
+            color: #ccd6f6;
+            margin-bottom: 1rem;
+        }
+        
+        .card p {
+            color: #8892b0;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-button {
+            display: inline-block;
+            color: #64ffda;
+            text-decoration: none;
+            border: 1px solid #64ffda;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .card-button:hover {
+            background: rgba(100, 255, 218, 0.1);
+        }
+        
+        /* Demo Elements */
+        .demo-title {
+            color: #ccd6f6;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .demo-title i {
+            margin-right: 0.5rem;
+            color: #64ffda;
+        }
+        
+        .demo-button {
+            background: transparent;
+            color: #64ffda;
+            border: 1px solid #64ffda;
+            padding: 0.7rem 1.5rem;
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .demo-button:hover {
+            background: rgba(100, 255, 218, 0.1);
+        }
+        
+        .demo-output {
+            background: rgba(23, 42, 69, 0.9);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            color: #8892b0;
+            min-height: 100px;
+        }
+        
+        /* CSS Demo Box */
+        .css-demo-box {
+            width: 150px;
+            height: 150px;
+            background: #4fc3f7;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.5s ease;
+        }
+        
+        /* Bootstrap Demo */
+        .bootstrap-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .demo-card {
+            background: rgba(23, 42, 69, 0.7);
+            border-radius: 10px;
+            padding: 2rem;
+            border-top: 3px solid #64ffda;
+        }
+        
+        .demo-card-title {
+            color: #ccd6f6;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .demo-card-title i {
+            margin-right: 0.5rem;
+            color: #64ffda;
+        }
+        
+        .bootstrap-grid-sample {
+            display: flex;
+            margin: 1.5rem 0;
+            background: rgba(17, 34, 64, 0.5);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .col-sample {
+            padding: 1rem;
+            text-align: center;
+            color: #0a192f;
+            font-weight: bold;
+        }
+        
+        .col-1 {
+            flex: 1;
+            background: #64ffda;
+        }
+        
+        .col-2 {
+            flex: 2;
+            background: #4fc3f7;
+        }
+        
+        .col-3 {
+            flex: 3;
+            background: #ff6b6b;
+        }
+        
+        /* JS Demo */
+        .js-demo {
+            position: relative;
+        }
+        
+        .color-box {
+            width: 150px;
+            height: 150px;
+            background: #4fc3f7;
+            margin: 1.5rem auto;
+            border-radius: 8px;
+            transition: background 0.5s ease;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(17, 34, 64, 0.5);
+            color: #8892b0;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-note {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .footer-note i {
+            color: #ff6b6b;
+            margin-right: 0.5rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+            }
+            
+            .nav-links li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .fullstack-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="bg-overlay"></div>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-code"></i> Portfolio
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#fullstack">Full Stack</a></li>
+                <li><a href="#html">HTML</a></li>
+                <li><a href="#css">CSS</a></li>
+                <li><a href="#bootstrap">Bootstrap</a></li>
+                <li><a href="#javascript">JavaScript</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Full Stack Development Portfolio</h1>
+            <p>Showcasing modern web development skills with interactive examples and beautiful design</p>
+            <a href="#fullstack" class="cta-button">
+                <i class="fas fa-rocket"></i> Explore My Work
+            </a>
+        </div>
+    </section>
+
+    <section id="fullstack" class="section">
+        <h2 class="section-title">
+            <i class="fas fa-layers"></i> What is Full Stack Development?
+        </h2>
+
+        <div class="example-container">
+            <p class="lead">
+                Full Stack Development encompasses both frontend and backend technologies to create complete web applications.
+                A full stack developer works with databases, server logic, APIs, and user interfaces.
+            </p>
+
+            <div class="fullstack-content">
+                <div class="tech-stack">
+                    <h4><i class="fas fa-desktop"></i> Frontend</h4>
+                    <ul>
+                        <li>HTML5 & Semantic Markup</li>
+                        <li>CSS3 & Modern Layouts</li>
+                        <li>JavaScript & ES6+</li>
+                        <li>React/Vue/Angular</li>
+                        <li>Responsive Design</li>
+                    </ul>
+                </div>
+
+                <div class="tech-stack">
+                    <h4><i class="fas fa-server"></i> Backend</h4>
+                    <ul>
+                        <li>Node.js & Express</li>
+                        <li>Python & Django/Flask</li>
+                        <li>PHP & Laravel</li>
+                        <li>RESTful APIs</li>
+                        <li>Authentication</li>
+                    </ul>
+                </div>
+
+                <div class="tech-stack">
+                    <h4><i class="fas fa-database"></i> Database</h4>
+                    <ul>
+                        <li>MySQL & PostgreSQL</li>
+                        <li>MongoDB & NoSQL</li>
+                        <li>Database Design</li>
+                        <li>Query Optimization</li>
+                        <li>Data Modeling</li>
+                    </ul>
+                </div>
+
+                <div class="tech-stack">
+                    <h4><i class="fas fa-tools"></i> DevOps</h4>
+                    <ul>
+                        <li>Git & Version Control</li>
+                        <li>Docker & Containers</li>
+                        <li>AWS/Azure Cloud</li>
+                        <li>CI/CD Pipelines</li>
+                        <li>Testing & Debugging</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="html" class="section">
+        <h2 class="section-title">
+            <i class="fab fa-html5"></i> HTML Mastery
+        </h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Semantic HTML5</h3>
+                <p>Proper use of semantic elements like header, nav, article, section, and aside for better accessibility and SEO.</p>
+                <a href="#" class="card-button">View Example</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-wpforms"></i>
+                </div>
+                <h3>Advanced Forms</h3>
+                <p>Complex forms with validation, various input types, and accessibility features.</p>
+                <a href="#" class="card-button">View Example</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-table"></i>
+                </div>
+                <h3>Data Tables</h3>
+                <p>Well-structured tables with proper headers, captions, and responsive design.</p>
+                <a href="#" class="card-button">View Example</a>
+            </div>
+        </div>
+
+        <div class="example-container">
+            <h4 class="demo-title"><i class="fas fa-play-circle"></i> Interactive HTML Demo</h4>
+            <button class="demo-button" onclick="showHTMLDemo()">Show HTML Structure</button>
+            <button class="demo-button" onclick="showAccessibilityDemo()">Show Accessibility Features</button>
+            <div class="demo-output" id="htmlOutput">Click a button to see HTML demonstrations</div>
+        </div>
+    </section>
+
+    <section id="css" class="section">
+        <h2 class="section-title">
+            <i class="fab fa-css3-alt"></i> CSS Excellence
+        </h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-th-large"></i>
+                </div>
+                <h3>Flexbox & Grid</h3>
+                <p>Modern layout techniques for responsive and flexible designs.</p>
+                <a href="#" class="card-button">View Example</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3>Animations & Transitions</h3>
+                <p>Smooth animations and transitions that enhance user experience.</p>
+                <a href="#" class="card-button">View Example</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Responsive Design</h3>
+                <p>Mobile-first approach with media queries and flexible layouts.</p>
+                <a href="#" class="card-button">View Example</a>
+            </div>
+        </div>
+
+        <div class="example-container">
+            <h4 class="demo-title"><i class="fas fa-palette"></i> CSS Animation Demo</h4>
+            <button class="demo-button" onclick="animateBox()">Animate Box</button>
+            <button class="demo-button" onclick="changeColors()">Change Colors</button>
+            <button class="demo-button" onclick="resetDemo()">Reset</button>
+            <div id="cssDemo" class="css-demo-box"></div>
+        </div>
+    </section>
+
+    <section id="bootstrap" class="section">
+        <h2 class="section-title">
+            <i class="fab fa-bootstrap"></i> Bootstrap Framework
+        </h2>
+
+        <div class="bootstrap-demo">
+            <div class="demo-card">
+                <h4 class="demo-card-title"><i class="fas fa-th"></i> Bootstrap Grid System</h4>
+                <div class="bootstrap-grid-sample">
+                    <div class="col-sample col-1">Col 1</div>
+                    <div class="col-sample col-2">Col 2</div>
+                    <div class="col-sample col-3">Col 3</div>
+                </div>
+            </div>
+
+            <div class="demo-card">
+                <h4 class="demo-card-title"><i class="fas fa-puzzle-piece"></i> Bootstrap Components</h4>
+                <p>Mastery of Bootstrap includes navigation bars, cards, modals, forms, buttons, and utility classes for rapid development.</p>
+                <button class="demo-button" onclick="showBootstrapFeatures()">Show Components</button>
+                <div class="demo-output" id="bootstrapOutput">Bootstrap component examples will appear here</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="javascript" class="section">
+        <h2 class="section-title">
+            <i class="fab fa-js-square"></i> JavaScript Expertise
+        </h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-mouse-pointer"></i>
+                </div>
+                <h3>DOM Manipulation</h3>
+                <p>Dynamic content updates, event handling, and interactive user interfaces.</p>
+                <a href="#" class="card-button">View Example</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3>Async Programming</h3>
+                <p>Promises, async/await, and API integration for modern web applications.</p>
+                <a href="#" class="card-button">View Example</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>ES6+ Features</h3>
+                <p>Modern JavaScript syntax including arrow functions, destructuring, and modules.</p>
+                <a href="#" class="card-button">View Example</a>
+            </div>
+        </div>
+
+        <div class="example-container js-demo">
+            <h4 class="demo-title"><i class="fas fa-code"></i> Interactive JavaScript Demo</h4>
+            <button class="demo-button" onclick="generateRandomColor()">Random Color</button>
+            <button class="demo-button" onclick="createParticles()">Particle Effect</button>
+            <button class="demo-button" onclick="showDateTime()">Show Date/Time</button>
+
+            <div class="color-box" id="colorBox"></div>
+            <div class="demo-output" id="jsOutput">JavaScript interactions will appear here</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Full Stack Development Portfolio | CET138 Assignment</p>
+        <p class="footer-note"><i class="fas fa-heart"></i> Created with passion for web development</p>
+    </footer>
+
+    <script>
+        // Scroll Indicator
+        window.onscroll = function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scrollIndicator").style.width = scrolled + "%";
+        };
+
+        // HTML Demos
+        function showHTMLDemo() {
+            const output = document.getElementById('htmlOutput');
+            output.innerHTML = `
+                <h5>Semantic HTML Example:</h5>
+                <pre><code>&lt;header&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Article Title&lt;/h1&gt;
+    &lt;p&gt;Article content...&lt;/p&gt;
+  &lt;/article&gt;
+  
+  &lt;aside&gt;
+    &lt;h2&gt;Related Links&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Link 1&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;Copyright Info&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+            `;
+        }
+
+        function showAccessibilityDemo() {
+            const output = document.getElementById('htmlOutput');
+            output.innerHTML = `
+                <h5>Accessibility Features:</h5>
+                <ul>
+                    <li>Use of alt attributes for images: <code>&lt;img src="image.jpg" alt="Descriptive text"&gt;</code></li>
+                    <li>Proper label associations: <code>&lt;label for="name"&gt;Name:&lt;/label&gt;&lt;input type="text" id="name"&gt;</code></li>
+                    <li>ARIA attributes for dynamic content: <code>&lt;div role="alert" aria-live="polite"&gt;Notification message&lt;/div&gt;</code></li>
+                    <li>Semantic HTML elements for screen readers</li>
+                    <li>Sufficient color contrast for text readability</li>
+                </ul>
+            `;
+        }
+
+        // CSS Demos
+        function animateBox() {
+            const box = document.getElementById('cssDemo');
+            box.style.transform = 'rotate(45deg) scale(1.2)';
+            box.style.borderRadius = '50%';
+            box.style.background = 'linear-gradient(45deg, #64ffda, #4fc3f7)';
+        }
+
+        function changeColors() {
+            const box = document.getElementById('cssDemo');
+            box.style.background = 'linear-gradient(135deg, #ff6b6b, #ffa8a8)';
+            box.style.boxShadow = '0 0 20px rgba(255, 107, 107, 0.7)';
+        }
+
+        function resetDemo() {
+            const box = document.getElementById('cssDemo');
+            box.style.transform = 'none';
+            box.style.borderRadius = '8px';
+            box.style.background = '#4fc3f7';
+            box.style.boxShadow = 'none';
+        }
+
+        // Bootstrap Demo
+        function showBootstrapFeatures() {
+            const output = document.getElementById('bootstrapOutput');
+            output.innerHTML = `
+                <h5>Common Bootstrap Components:</h5>
+                <ul>
+                    <li><strong>Navigation Bar:</strong> Responsive navbar that collapses on mobile devices</li>
+                    <li><strong>Cards:</strong> Flexible content containers with multiple options</li>
+                    <li><strong>Modals:</strong> Dialog prompts/notifications with JavaScript functionality</li>
+                    <li><strong>Forms:</strong> Pre-styled form elements with validation states</li>
+                    <li><strong>Buttons:</strong> Various button styles and sizes</li>
+                    <li><strong>Grid System:</strong> 12-column responsive grid system</li>
+                    <li><strong>Utilities:</strong> Spacing, text, color, and display utility classes</li>
+                </ul>
+                <p>Example card code:</p>
+                <pre><code>&lt;div class="card" style="width: 18rem;"&gt;
+  &lt;img src="..." class="card-img-top" alt="..."&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Card title&lt;/h5&gt;
+    &lt;p class="card-text"&gt;Some example text.&lt;/p&gt;
+    &lt;a href="#" class="btn btn-primary"&gt;Go somewhere&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            `;
+        }
+
+        // JavaScript Demos
+        function generateRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            document.getElementById('colorBox').style.backgroundColor = color;
+            document.getElementById('jsOutput').textContent = `Generated color: ${color}`;
+        }
+
+        function showDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            const formattedDate = now.toLocaleDateString('en-US', options);
+            document.getElementById('jsOutput').textContent = formattedDate;
+        }
+
+        function createParticles() {
+            const output = document.getElementById('jsOutput');
+            output.innerHTML = '<p>Particle effect simulation (imagine colorful particles animating around)</p>';
+            
+            // Simple particle effect simulation
+            output.style.background = 'linear-gradient(45deg, #0a192f, #112240)';
+            output.style.position = 'relative';
+            output.style.overflow = 'hidden';
+            
+            // Create some "particles" (just for visual effect)
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = '5px';
+                particle.style.height = '5px';
+                particle.style.backgroundColor = ['#64ffda', '#4fc3f7', '#ff6b6b'][Math.floor(Math.random() * 3)];
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `moveParticle ${Math.random() * 2 + 1}s infinite alternate`;
+                output.appendChild(particle);
+            }
+            
+            // Add the animation keyframes
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes moveParticle {
+                    0% { transform: translate(0, 0); }
+                    100% { transform: translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+</body>
+</html>
